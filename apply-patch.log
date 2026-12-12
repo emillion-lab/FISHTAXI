@@ -1,16 +1,11 @@
-== scripts/patch_lang_roll2.py Tue Nov 17 18:07:04 UTC 2026
-lib/app-ui.js : ролка v2 (плаваща)
-index.html : ?v= вдигнат
-app.html : ?v= вдигнат
-FT-LROLL-V2 готово
-== scripts/patch_join_gsw.py Tue Nov 17 18:07:04 UTC 2026
-scripts/gen_join_i18n.py : gsw добавен
-lib/join-i18n.js : прегенериран, 14337 байта
-FT-JOIN-GSW-V1 готово
+== scripts/patch_track.py Sat Dec 12 20:15:44 UTC 2026
+app-core.js: OK
+index.html: v=9
+app.html: v=9
 lib JS SYNTAX OK
-[main 916e372] patch: patch_lang_roll2,patch_join_gsw
- 5 files changed, 47 insertions(+), 18 deletions(-)
+[main 6e2eece] patch: patch_track
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 Current branch main is up to date.
 To https://github.com/emillion-lab/FISHTAXI
-   a6cd302..916e372  main -> main
+   cd38309..6e2eece  main -> main
 == резултат: success
