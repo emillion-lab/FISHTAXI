@@ -1,3 +1,2 @@
-scripts/patch_lang_roll2.py
-scripts/patch_join_gsw.py
-# 17.11.2026 — ролката за езика е плаващ бутон под менюто; швейцарски немски и за join.html
+scripts/patch_track.py
+# 12.12.2026 — брояч на посещенията (pageview + sendBeacon text/plain)
