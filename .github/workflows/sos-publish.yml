@@ -1,0 +1,32 @@
+name: Publish fish.taxi/sos
+# Взима site/ от emillion-lab/SOS и подписаното APK от релийза sos-apk-latest в mvr-worker
+# и ги слага в sos/. Пуска се ръчно след всеки нов билд на приложението (mvr-worker → sos-apk.yml).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy page and APK
+        run: |
+          set -e
+          git clone --quiet --depth 1 https://github.com/emillion-lab/SOS.git /tmp/sos
+          mkdir -p sos
+          cp /tmp/sos/site/* sos/
+          curl -fsSL --retry 3 -o /tmp/SOS.apk https://github.com/emillion-lab/mvr-worker/releases/download/sos-apk-latest/SOS.apk
+          unzip -l /tmp/SOS.apk | grep -q classes.dex
+          SIGNER=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
+          $SIGNER verify --print-certs /tmp/SOS.apk | grep -qi "bc414d2e9b23270323da3b26912bd0d040c42161cd91bf54ce9b845a35018953" || { echo "APK-то не е с постоянния ключ"; exit 1; }
+          cp /tmp/SOS.apk sos/SOS.apk
+      - name: Commit
+        run: |
+          git config user.name ci
+          git config user.email ci@emillion-lab
+          git add sos
+          git diff --cached --quiet && { echo "няма промяна"; exit 0; }
+          git commit -m "sos: страница и APK"
+          git pull --rebase
+          git push
